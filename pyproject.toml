@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "readme-motion"
+version = "0.1.0"
+description = "Animated, theme-aware SVG diagrams for READMEs, generated from a tiny spec."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Ekonop" }]
+keywords = ["readme", "svg", "animation", "diagram", "architecture", "cli"]
+classifiers = [
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Documentation",
+  "Topic :: Multimedia :: Graphics",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+readme-motion = "readme_motion.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Ekonop/readme-motion"
+Repository = "https://github.com/Ekonop/readme-motion"
+
+[tool.setuptools.packages.find]
+include = ["readme_motion*"]
+
+[tool.setuptools.package-data]
+readme_motion = ["data/*.md"]

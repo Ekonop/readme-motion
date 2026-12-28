@@ -1,0 +1,22 @@
+diagram flow
+name arch
+title Edge Gateway Architecture
+desc Browser clients reach an edge gateway over a public HTTPS link and a private mTLS link to the app tier; no relay server sits in the path.
+band Private network · zero relay
+accent #38bdf8
+speed 1.0
+
+node browser "Any Browser" col=0 icon=browser tag="no install"
+  item "HTTPS · WebSocket"
+  item "Runs the web app"
+
+node gateway "Edge Gateway" col=1 icon=shield tag="single node"
+  item "TLS termination"
+  item "Auth · rate limits"
+
+node app "App Service" col=2 icon=server tag="replicated"
+  item "REST + gRPC"
+  item "Stateless"
+
+link browser gateway "Public HTTPS" sub=":443 · WebSocket" style=bi tone=signal
+link gateway app "Private mTLS" sub="service mesh" style=fwd tone=media

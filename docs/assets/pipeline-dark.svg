@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1232 298" width="1232" height="298" role="img" aria-label="A small .motion spec is parsed, laid out and rendered by readme-motion into a dark and a light animated SVG that GitHub shows inside a README picture block.">
+  <title>readme-motion pipeline</title>
+  <desc>A small .motion spec is parsed, laid out and rendered by readme-motion into a dark and a light animated SVG that GitHub shows inside a README picture block.</desc>
+  <defs>
+    <style>
+      .sans{font-family:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Inter, sans-serif}
+      .mono{font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace}
+      .flow-fwd{stroke-dasharray:6 6;animation:rmDash 1.4s linear infinite}
+      .flow-bi{stroke-dasharray:7 5;animation:rmDash 1s linear infinite}
+      @keyframes rmDash{from{stroke-dashoffset:24}to{stroke-dashoffset:0}}
+      @media (prefers-reduced-motion: reduce){.flow-fwd,.flow-bi,.pkt{animation:none!important}.pkt{opacity:0!important}}
+    </style>
+    <linearGradient id="rmBg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0b0d13"/><stop offset="100%" stop-color="#111622"/></linearGradient>
+    <linearGradient id="rmL0" gradientUnits="userSpaceOnUse" x1="260" y1="0" x2="496" y2="0"><stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+    <linearGradient id="rmL1" gradientUnits="userSpaceOnUse" x1="736" y1="0" x2="972" y2="0"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#818cf8"/></linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="1232" height="298" rx="16" fill="url(#rmBg)"/>
+  <rect x="0.5" y="0.5" width="1231" height="297" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity="0.12"/>
+  <rect x="256" y="12" width="720" height="266" rx="14" fill="#0f1420" fill-opacity="0.70" stroke="#38bdf8" stroke-opacity="0.26" stroke-dasharray="4 4"/>
+  <text x="616" y="37" text-anchor="middle" class="sans" font-size="13.5" font-weight="650" fill="#7ed4fa">one spec · two themes · zero scripts</text>
+  <rect x="20" y="54" width="240" height="224" rx="13" fill="#171b26" stroke="#ffffff" stroke-opacity="0.12"/>
+  <g transform="translate(36 70)"><rect x="0" y="0" width="32" height="32" rx="8" fill="#38bdf8" fill-opacity="0.16"/><g transform="translate(7 7) scale(0.75)" fill="none" stroke="#7ed4fa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" color="#7ed4fa"><rect x="3.5" y="4.5" width="17" height="15" rx="2.2"/><path d="M7.6 10l2.6 2.4-2.6 2.4M13.2 15h3.4"/></g></g>
+  <text x="78" y="84" class="sans" font-size="15" font-weight="650" fill="#f4f4f5">diagram.motion</text>
+  <text x="78" y="102" class="sans" font-size="11.5" font-weight="500" fill="#56c7f9">a dozen lines of DSL</text>
+  <rect x="36" y="124" width="208" height="38" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="140" y="148" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#f4f4f5">nodes, columns, icons</text>
+  <rect x="36" y="172" width="208" height="38" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="140" y="196" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#f4f4f5">links, tones, labels</text>
+  <rect x="36" y="220" width="208" height="38" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="140" y="244" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#f4f4f5">title + alt text</text>
+  <rect x="496" y="54" width="240" height="224" rx="13" fill="#171b26" stroke="#ffffff" stroke-opacity="0.12"/>
+  <g transform="translate(512 70)"><rect x="0" y="0" width="32" height="32" rx="8" fill="#38bdf8" fill-opacity="0.16"/><g transform="translate(7 7) scale(0.75)" fill="none" stroke="#7ed4fa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" color="#7ed4fa"><path d="M13.4 2.8L6 13.2h4.8l-1 8 7.6-10.6h-5z"/></g></g>
+  <text x="554" y="84" class="sans" font-size="15" font-weight="650" fill="#f4f4f5">readme-motion</text>
+  <text x="554" y="102" class="sans" font-size="11.5" font-weight="500" fill="#56c7f9">stdlib Python</text>
+  <rect x="512" y="124" width="208" height="38" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="616" y="148" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#f4f4f5">column layout engine</text>
+  <rect x="512" y="172" width="208" height="38" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="616" y="196" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#f4f4f5">CSS keyframes only</text>
+  <rect x="512" y="220" width="208" height="38" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="616" y="244" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#f4f4f5">safety + a11y checks</text>
+  <rect x="972" y="54" width="240" height="224" rx="13" fill="#171b26" stroke="#ffffff" stroke-opacity="0.12"/>
+  <g transform="translate(988 70)"><rect x="0" y="0" width="32" height="32" rx="8" fill="#38bdf8" fill-opacity="0.16"/><g transform="translate(7 7) scale(0.75)" fill="none" stroke="#7ed4fa" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" color="#7ed4fa"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><path d="M3 9.2h18"/><circle cx="6.4" cy="6.9" r=".7" fill="currentColor" stroke="none"/></g></g>
+  <text x="1030" y="84" class="sans" font-size="15" font-weight="650" fill="#f4f4f5">README figure</text>
+  <text x="1030" y="102" class="sans" font-size="11.5" font-weight="500" fill="#56c7f9">4–8 KB per theme</text>
+  <rect x="988" y="124" width="208" height="38" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="1092" y="148" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#f4f4f5">pipeline-dark.svg</text>
+  <rect x="988" y="172" width="208" height="38" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="1092" y="196" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#f4f4f5">pipeline-light.svg</text>
+  <rect x="988" y="220" width="208" height="38" rx="8" fill="#ffffff" fill-opacity="0.06"/>
+  <text x="1092" y="244" text-anchor="middle" class="sans" font-size="12.5" font-weight="500" fill="#f4f4f5">picture + alt text</text>
+  <line x1="260" y1="166" x2="288" y2="166" stroke="url(#rmL0)" stroke-width="2.4" class="flow-bi" style="animation-duration:1s"/>
+  <line x1="468" y1="166" x2="496" y2="166" stroke="url(#rmL0)" stroke-width="2.4" class="flow-bi" style="animation-duration:1s"/>
+  <polygon points="252,166 260,161.4 260,170.6" fill="#22c55e"/>
+  <polygon points="504,166 496,161.4 496,170.6" fill="#3b82f6"/>
+  <rect x="288" y="140" width="180" height="52" rx="10" fill="#151b29" stroke="#22c55e" stroke-opacity="0.42"/>
+  <text x="378" y="161" text-anchor="middle" class="sans" font-size="13" font-weight="650" fill="#f4f4f5">parse → layout</text>
+  <text x="378" y="180" text-anchor="middle" class="mono" font-size="11.5" fill="#4f8ef7">one command</text>
+  <line x1="736" y1="166" x2="764" y2="166" stroke="url(#rmL1)" stroke-width="2" class="flow-fwd" style="animation-duration:1.4s"/>
+  <line x1="944" y1="166" x2="972" y2="166" stroke="url(#rmL1)" stroke-width="2" class="flow-fwd" style="animation-duration:1.4s"/>
+  <polygon points="980,166 972,161.4 972,170.6" fill="#818cf8"/>
+  <rect x="764" y="140" width="180" height="52" rx="10" fill="#151b29" stroke="#60a5fa" stroke-opacity="0.42"/>
+  <text x="854" y="161" text-anchor="middle" class="sans" font-size="13" font-weight="650" fill="#f4f4f5">render → check</text>
+  <text x="854" y="180" text-anchor="middle" class="mono" font-size="11.5" fill="#8e98f9">dark + light pair</text>
+</svg>

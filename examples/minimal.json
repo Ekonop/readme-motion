@@ -1,0 +1,14 @@
+{
+  "kind": "flow",
+  "name": "minimal",
+  "title": "Minimal JSON spec",
+  "desc": "Two services with one animated link, authored in JSON instead of the DSL.",
+  "band": "JSON input",
+  "nodes": [
+    { "id": "web", "title": "Web App", "col": 0, "icon": "browser", "items": ["Next.js"] },
+    { "id": "api", "title": "API", "col": 1, "icon": "server", "tag": "Go", "items": ["REST"] }
+  ],
+  "links": [
+    { "src": "web", "dst": "api", "label": "JSON over HTTPS", "sub": "fetch", "tone": "signal" }
+  ]
+}

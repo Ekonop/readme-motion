@@ -1,0 +1,25 @@
+diagram flow
+name pipeline
+title readme-motion pipeline
+desc A small .motion spec is parsed, laid out and rendered by readme-motion into a dark and a light animated SVG that GitHub shows inside a README picture block.
+band one spec · two themes · zero scripts
+accent #38bdf8
+speed 1.0
+
+node spec "diagram.motion" col=0 icon=terminal tag="a dozen lines of DSL"
+  item "nodes, columns, icons"
+  item "links, tones, labels"
+  item "title + alt text"
+
+node cli "readme-motion" col=1 icon=bolt tag="stdlib Python"
+  item "column layout engine"
+  item "CSS keyframes only"
+  item "safety + a11y checks"
+
+node out "README figure" col=2 icon=browser tag="4–8 KB per theme"
+  item "pipeline-dark.svg"
+  item "pipeline-light.svg"
+  item "picture + alt text"
+
+link spec cli "parse → layout" sub="one command" style=bi tone=media
+link cli out "render → check" sub="dark + light pair" style=fwd tone=signal
