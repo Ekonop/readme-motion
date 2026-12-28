@@ -124,7 +124,7 @@ link browser gateway "Health probe" sub="plain GET" style=fwd tone=media
 | Field | Values | Notes |
 | :--- | :--- | :--- |
 | `col` | `0..n`, contiguous | Nodes in one column stack vertically; a middle column works as a hub lane. |
-| `icon` | see `readme-motion icons` | 18 built-in line icons: `browser`, `server`, `shield`, `terminal`, `bolt`, `layers`, `database`, `cloud`, `phone`, `cpu`, `globe`, `key`, `wifi`, `monitor`, `laptop`, `user`, `spark`, `box`, `radio`. |
+| `icon` | see `readme-motion icons` | 19 built-in line icons: `browser`, `server`, `shield`, `terminal`, `bolt`, `layers`, `database`, `cloud`, `phone`, `cpu`, `globe`, `key`, `wifi`, `monitor`, `laptop`, `user`, `spark`, `box`, `radio`. |
 | `style` | `bi` `fwd` `rev` | Arrowheads at both ends, destination only, or source only. |
 | `tone` | `media` `signal` `accent` `muted` | `media` = green→blue, `signal` = blue→violet, `accent` = your `accent`, `muted` = grey. |
 | `packets` | `1` `0` | Travelling dots along straight link segments (on by default). |
@@ -141,9 +141,13 @@ title One diagram, three formats
 desc Alt text for the chart.
 unit KB · smaller is better
 max 90                         # optional; defaults to 1.08 × the largest row
+lower_better true              # optional; marks the lowest (true) or highest (false) bar "best"
 row "Animated SVG" 7 display="7 KB" note="both themes, still animated"
 row "PNG · 1100 px" 39 display="39 KB" note="static, one theme" tone=media
 ```
+
+Chart labels are trimmed with an ellipsis to fit the left gutter; very long labels
+widen the chart instead of colliding with the bars.
 
 ## CLI
 
@@ -187,6 +191,7 @@ that make the animation actually run on GitHub.
 | Animates only `transform` / `opacity` / `stroke-dashoffset` | warning | Layout-property animation re-paints every frame. |
 | `role="img"`, `aria-label`, `<title>`, `<desc>` | warning | Screen readers and static fallbacks. |
 | Dark/light sibling exists | warning | `<picture>` breaks silently if a variant is missing. |
+| Text may overflow the canvas | warning | Estimated from font size; renderers trim to ellipsis, this catches hand-edited SVG. |
 | File under 220 KB | warning | Diagrams should stay tiny. |
 
 ## Limits (honest list)
@@ -198,9 +203,10 @@ that make the animation actually run on GitHub.
   Graphviz.
 - **No sequence diagrams, no state machines** yet. Two diagram types ship today: `flow`
   and `chart`.
-- **Text is measured with a width heuristic**, not real font metrics. Very long labels
-  can overflow their pill; the renderer clamps chip widths and the checker cannot see
-  visual overflow, so open the SVG (or rasterise it) before committing.
+- **Text is measured with a width heuristic**, not real font metrics. Labels longer
+  than their box are trimmed with an ellipsis, and `check` warns when estimated text
+  runs past the canvas, but the estimate can still differ slightly from a real font —
+  rasterise before committing if a label is close to the limit.
 - **Fonts** are system stacks (`-apple-system`, `Segoe UI`, Inter, monospace); they
   change slightly across OSes but never download anything.
 

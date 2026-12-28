@@ -184,9 +184,7 @@ def cmd_check(args: argparse.Namespace) -> int:
                 print("     error: %s" % error)
             for warning in result.warnings:
                 print("     warn:  %s" % warning)
-        bad = [r for r in results if not r.ok]
         print("\n%d file(s), %d error(s)" % (len(results), sum(len(r.errors) for r in results)))
-        del bad
     return 0 if all(r.ok for r in results) else 1
 
 

@@ -4,9 +4,11 @@ import unittest
 import xml.etree.ElementTree as ET
 
 from readme_motion.checks import check_file, check_text
-from readme_motion.layout import layout_flow
+from readme_motion.layout import fit_text, layout_flow, text_width
 from readme_motion.model import Link
 from readme_motion.render import render, snippet_html, write_svgs
+from readme_motion.render_chart import render_chart
+from readme_motion.render_flow import fmt
 from readme_motion.spec import parse_dsl
 from readme_motion.theme import DARK, LIGHT
 
@@ -115,6 +117,91 @@ class TestRender(unittest.TestCase):
         self.assertTrue(html.startswith('<img'))
         self.assertNotIn("<picture>", html)
 
+    def test_flow_long_labels_are_truncated(self):
+        long_label = "A very long link label that keeps going well past any reasonable chip"
+        long_title = "A very long node title that would overflow the node card on its own"
+        d = parse_dsl(
+            'diagram flow\nname wide\ntitle Wide\ndesc d\n'
+            'node a "%s" col=0 icon=server\n  item "An item caption far too long for its pill container"\n'
+            'node b "B" col=1\nlink a b "%s" sub="a very long monospace sub label too"\n'
+            % (long_title, long_label)
+        )
+        svg = render(d, DARK)
+        self.assertIn("\u2026", svg)
+        self.assertNotIn(long_label, svg)
+        result = check_text(svg)
+        self.assertFalse(any("overflow" in w for w in result.warnings), result.warnings)
+
+    def test_chart_long_labels_fit_and_widen(self):
+        label = "A bar label much longer than the old 210 px left gutter could ever hold"
+        note = "an also very long note underneath the row label"
+        d = parse_dsl(
+            'diagram chart\nname c\ntitle T\ndesc d\n'
+            'row "%s" 5 display="5" note="%s"\nrow "B" 2\n' % (label, note)
+        )
+        svg = render_chart(d, DARK)
+        width = float(re.search(r'viewBox="0 0 ([0-9.]+)', svg).group(1))
+        self.assertGreater(width, 820.0)
+        self.assertIn("\u2026", svg)
+        self.assertNotIn(">" + label + "<", svg)
+        result = check_text(svg)
+        self.assertFalse(any("overflow" in w for w in result.warnings), result.warnings)
+
+    def test_chart_labels_within_gutter(self):
+        d = parse_dsl(
+            'diagram chart\nname c\ntitle T\ndesc d\nrow "Moderate label" 5\nrow "Other" 2\n'
+        )
+        svg = render_chart(d, DARK)
+        label = re.search(r'<text x="24" y="[0-9.]+" class="sans" font-size="12.5"[^>]*>([^<]+)</text>', svg)
+        self.assertIsNotNone(label)
+        self.assertLessEqual(text_width(label.group(1), 12.5), 210.0 - 24.0 - 12.0)
+
+    def test_fit_text(self):
+        self.assertEqual(fit_text("short", 200, 12), "short")
+        out = fit_text("x" * 100, 100, 12)
+        self.assertTrue(out.endswith("\u2026"))
+        self.assertLessEqual(text_width(out, 12), 100)
+        self.assertEqual(fit_text("anything", 0, 12), "anything")
+
+    def test_lower_better_marks_best_row(self):
+        spec = 'diagram chart\nname c\ntitle T\ndesc d\n%srow "Fast" 11 display="11"\nrow "Slow" 168 display="168"\n'
+        self.assertNotIn(">best<", render_chart(parse_dsl(spec % ""), DARK))
+        low = render_chart(parse_dsl(spec % "lower_better true\n"), DARK)
+        high = render_chart(parse_dsl(spec % "lower_better false\n"), DARK)
+
+        def best_y(svg):
+            root = ET.fromstring(svg)
+            for node in root.iter("{http://www.w3.org/2000/svg}text"):
+                if (node.text or "").strip() == "best":
+                    return float(node.attrib["y"])
+            return None
+
+        def value_y(svg, text):
+            root = ET.fromstring(svg)
+            for node in root.iter("{http://www.w3.org/2000/svg}text"):
+                if (node.text or "").strip() == text:
+                    return float(node.attrib["y"])
+            return None
+
+        self.assertAlmostEqual(best_y(low), value_y(low, "11"), delta=1.5)
+        self.assertAlmostEqual(best_y(high), value_y(high, "168"), delta=1.5)
+
+    def test_speed_scales_chart_animation(self):
+        spec = (
+            'diagram chart\nname c\ntitle T\ndesc d\nspeed 2.0\n'
+            'row "a" 1\nrow "b" 2\n'
+        )
+        svg = render_chart(parse_dsl(spec), DARK)
+        self.assertIn("animation:rmGrow %ss" % fmt(0.95 / 2.0), svg)
+        self.assertIn("animation-delay:%ss" % fmt(0.06 / 2.0), svg)
+
+    def test_speed_scales_flow_packets(self):
+        spec = FLOW + "speed 2.0\n"
+        d = parse_dsl(spec)
+        svg = render(d, DARK)
+        self.assertIn("animation:rmPk1 %ss ease-in-out %ss infinite" % (fmt(2.2 / 2.0), fmt(0.0)), svg)
+        self.assertIn("animation:rmPk2 %ss ease-in-out %ss infinite" % (fmt(2.2 / 2.0), fmt(1.1 / 2.0)), svg)
+
 
 class TestChecks(unittest.TestCase):
     def test_flags_script(self):
@@ -148,6 +235,23 @@ class TestChecks(unittest.TestCase):
     def test_missing_file(self):
         result = check_file("/definitely/not/here.svg")
         self.assertFalse(result.ok)
+
+    def test_warns_text_overflowing_canvas(self):
+        svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80">'
+            '<text x="10" y="30" font-size="12">%s</text></svg>' % ("word " * 20).strip()
+        )
+        result = check_text(svg)
+        self.assertTrue(any("overflow" in w for w in result.warnings), result.warnings)
+
+    def test_text_inside_canvas_not_flagged(self):
+        svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 80" role="img" aria-label="x">'
+            '<title>x</title><desc>x</desc>'
+            '<text x="100" y="30" text-anchor="middle" font-size="12">short</text></svg>'
+        )
+        result = check_text(svg)
+        self.assertFalse(any("overflow" in w for w in result.warnings), result.warnings)
 
 
 if __name__ == "__main__":

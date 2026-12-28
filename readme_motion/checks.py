@@ -6,7 +6,9 @@ import os
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
-from typing import List
+from typing import List, Optional
+
+from .layout import text_width
 
 ALLOWED_ANIMATED = {"transform", "opacity", "stroke-dashoffset", "stroke-dasharray"}
 MAX_BYTES = 220 * 1024
@@ -78,6 +80,31 @@ def check_text(text: str, path: str = "<memory>", result: Result = None) -> Resu
     if root.find("{http://www.w3.org/2000/svg}desc") is None:
         result.warnings.append("missing <desc>")
 
+    # text width estimate against the canvas
+    canvas_w = _canvas_width(root)
+    if canvas_w is not None:
+        for node in root.iter():
+            if _local(node.tag) != "text":
+                continue
+            content = "".join(node.itertext()).strip()
+            if not content:
+                continue
+            size = _font_size(node.attrib.get("font-size", "12"))
+            mono = "mono" in (node.attrib.get("class") or "")
+            width = text_width(content, size, mono)
+            x = _number(node.attrib.get("x", "0"))
+            anchor = node.attrib.get("text-anchor", "start")
+            if anchor == "middle":
+                left, right = x - width / 2.0, x + width / 2.0
+            elif anchor == "end":
+                left, right = x - width, x
+            else:
+                left, right = x, x + width
+            if left < -0.5 or right > canvas_w + 0.5:
+                result.warnings.append(
+                    "text may overflow the canvas: %r" % content[:48]
+                )
+
     # motion safety
     animated = "@keyframes" in text or "<animate" in text
     if animated and "prefers-reduced-motion" not in text:
@@ -107,3 +134,32 @@ def check_text(text: str, path: str = "<memory>", result: Result = None) -> Resu
 
 def _local(tag: str) -> str:
     return tag.split("}", 1)[-1] if "}" in tag else tag
+
+
+def _canvas_width(root) -> Optional[float]:
+    view_box = root.attrib.get("viewBox")
+    if view_box:
+        parts = view_box.replace(",", " ").split()
+        if len(parts) == 4:
+            try:
+                return float(parts[2])
+            except ValueError:
+                pass
+    try:
+        return float(root.attrib.get("width", ""))
+    except ValueError:
+        return None
+
+
+def _font_size(value: str) -> float:
+    try:
+        return float(str(value).replace("px", ""))
+    except ValueError:
+        return 12.0
+
+
+def _number(value: str) -> float:
+    try:
+        return float(str(value).replace("px", ""))
+    except ValueError:
+        return 0.0

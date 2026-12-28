@@ -23,10 +23,33 @@ MIN_GUTTER = 216.0
 GUTTER_PAD = 28.0
 BAND_PAD = 34.0
 
+ELLIPSIS = "\u2026"
+NODE_TITLE_MAX = NODE_W - 58.0 - 16.0
+NODE_TAG_MAX = NODE_W - 58.0 - 16.0
+ITEM_TEXT_MAX = NODE_W - 32.0 - 16.0
+CHIP_TEXT_PAD = 20.0
+
 
 def text_width(text: str, size: float, mono: bool = False) -> float:
     factor = 0.60 if mono else 0.545
     return len(text) * size * factor
+
+
+def fit_text(text: str, max_width: float, size: float, mono: bool = False) -> str:
+    """Trim text to the estimated pixel width, ending in an ellipsis if needed."""
+    if max_width <= 0 or text_width(text, size, mono) <= max_width:
+        return text
+    lo, hi = 0, len(text)
+    while lo < hi:
+        mid = (lo + hi + 1) // 2
+        if text_width(text[:mid] + ELLIPSIS, size, mono) <= max_width:
+            lo = mid
+        else:
+            hi = mid - 1
+    trimmed = text[:lo].rstrip()
+    if not trimmed:
+        return ""
+    return trimmed + ELLIPSIS
 
 
 def node_height(node: Node) -> float:

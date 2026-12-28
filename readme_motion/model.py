@@ -63,7 +63,7 @@ class ChartDiagram:
     speed: float = 1.0
     unit: str = ""
     max_value: Optional[float] = None
-    lower_better: bool = False
+    lower_better: Optional[bool] = None  # None: no best-row marker; True: lowest wins; False: highest wins
     rows: List[ChartRow] = field(default_factory=list)
     footer: str = ""
     kind: str = "chart"

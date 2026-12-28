@@ -4,6 +4,7 @@ title One diagram, three formats
 desc Animated SVG output from readme-motion is about 7 KB, while a single static 1100 px PNG render of the same diagram is 39 KB and a 2200 px PNG is 87 KB.
 unit KB · smaller is better
 accent #38bdf8
+lower_better true
 
 row "Animated SVG" 7 display="7 KB" note="both themes = 14 KB, still animated"
 row "PNG · 1100 px" 39 display="39 KB" note="static, one theme"

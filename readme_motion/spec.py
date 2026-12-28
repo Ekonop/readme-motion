@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from .model import (
     ChartDiagram,
@@ -18,6 +18,63 @@ from .model import (
 )
 
 _KV = re.compile(r'([A-Za-z_][A-Za-z0-9_]*)=(?:"((?:[^"\\]|\\.)*)"|(\S+))')
+_HEX_COLOR = re.compile(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})")
+
+
+def _is_hex_color(token: str) -> bool:
+    return bool(_HEX_COLOR.fullmatch(token))
+
+
+def strip_inline_comment(line: str, allow_hex_color: bool = False) -> str:
+    """Remove a trailing `# comment` that is outside quoted strings.
+
+    `#` starts a comment only at the start of a token (line start or after
+    whitespace), so values such as `C#` survive. On the `accent` directive the
+    leading `#rrggbb` argument is kept when ``allow_hex_color`` is set.
+    """
+    out: List[str] = []
+    hex_kept = False
+    in_quote = False
+    i, n = 0, len(line)
+    while i < n:
+        ch = line[i]
+        if in_quote:
+            out.append(ch)
+            if ch == "\\" and i + 1 < n:
+                out.append(line[i + 1])
+                i += 2
+                continue
+            if ch == '"':
+                in_quote = False
+            i += 1
+            continue
+        if ch == '"':
+            in_quote = True
+            out.append(ch)
+            i += 1
+            continue
+        if ch == "#" and (i == 0 or line[i - 1] in " \t"):
+            end = i
+            while end < n and line[end] not in " \t":
+                end += 1
+            token = line[i:end]
+            if allow_hex_color and not hex_kept and _is_hex_color(token):
+                hex_kept = True
+                out.append(token)
+                i = end
+                continue
+            break
+        out.append(ch)
+        i += 1
+    return "".join(out).rstrip()
+
+
+def _optional_bool(value: Any) -> Optional[bool]:
+    if value is None:
+        return None
+    if isinstance(value, str):
+        return _truthy(value)
+    return bool(value)
 
 
 def _split_line(line: str) -> Tuple[List[str], Dict[str, str]]:
@@ -74,7 +131,7 @@ def parse_dsl(text: str, default_name: str = "diagram") -> Diagram:
     speed = 1.0
     unit = ""
     max_value = None
-    lower_better = False
+    lower_better: Optional[bool] = None
 
     nodes: Dict[str, Node] = {}
     order: List[str] = []
@@ -83,12 +140,14 @@ def parse_dsl(text: str, default_name: str = "diagram") -> Diagram:
     current_node: Node = None  # type: ignore[assignment]
 
     for lineno, raw_line in enumerate(text.splitlines(), 1):
-        line = raw_line.split("#", 1)[0].strip() if raw_line.strip().startswith("#") else raw_line.rstrip()
-        if line.strip().startswith("#"):
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
             continue
-        if not line.strip():
+        directive = stripped.split(None, 1)[0]
+        line = strip_inline_comment(stripped, allow_hex_color=(directive == "accent")).strip()
+        if not line:
             continue
-        pos, kv = _split_line(line.strip())
+        pos, kv = _split_line(line)
         if not pos:
             continue
         key = pos[0]
@@ -260,7 +319,7 @@ def parse_json(data: Dict[str, Any], default_name: str = "diagram") -> Diagram:
             rows=rows,
             unit=str(data.get("unit", "")),
             max_value=data.get("max"),
-            lower_better=bool(data.get("lower_better", False)),
+            lower_better=_optional_bool(data.get("lower_better")),
             **base,
         )
     else:

@@ -5,9 +5,21 @@ from __future__ import annotations
 from typing import List, Tuple
 
 from .icons import icon_markup
-from .layout import ITEM_H, ITEM_Y0, FlowLayout, layout_flow
+from .layout import (
+    CHIP_TEXT_PAD,
+    ITEM_H,
+    ITEM_TEXT_MAX,
+    ITEM_Y0,
+    NODE_TAG_MAX,
+    NODE_TITLE_MAX,
+    FlowLayout,
+    fit_text,
+    layout_flow,
+)
 from .model import FlowDiagram
 from .theme import Theme, _mix, accent_title, tone_pair
+
+MIN_PACKET_DISTANCE = 16.0
 
 
 def esc(text: str) -> str:
@@ -35,6 +47,8 @@ def render_flow(diagram: FlowDiagram, theme: Theme) -> str:
 
     dash_fwd = max(0.35, 1.4 / diagram.speed)
     dash_bi = max(0.28, 1.0 / diagram.speed)
+    packet_dur = max(0.5, 2.2 / diagram.speed)
+    packet_delay = 1.1 / diagram.speed
 
     # background + frame -----------------------------------------------------
     body.append(
@@ -67,10 +81,11 @@ def render_flow(diagram: FlowDiagram, theme: Theme) -> str:
             )
         )
         if diagram.band:
+            band_text = fit_text(diagram.band, gx1 - gx0 + 16 - 20, 13.5)
             body.append(
                 '<text x="%s" y="%s" text-anchor="middle" class="sans" font-size="13.5" '
                 'font-weight="650" fill="%s">%s</text>'
-                % (fmt((gx0 + gx1) / 2), fmt(band_top + 25), accent_soft, esc(diagram.band))
+                % (fmt((gx0 + gx1) / 2), fmt(band_top + 25), accent_soft, esc(band_text))
             )
 
     # nodes ------------------------------------------------------------------
@@ -88,13 +103,23 @@ def render_flow(diagram: FlowDiagram, theme: Theme) -> str:
         body.append(
             '<text x="%s" y="%s" class="sans" font-size="15" font-weight="650" '
             'fill="%s">%s</text>'
-            % (fmt(box.x + 58), fmt(box.y + 30), theme.text, esc(node.title))
+            % (
+                fmt(box.x + 58),
+                fmt(box.y + 30),
+                theme.text,
+                esc(fit_text(node.title, NODE_TITLE_MAX, 15.0)),
+            )
         )
         if node.tag:
             body.append(
                 '<text x="%s" y="%s" class="sans" font-size="11.5" font-weight="500" '
                 'fill="%s">%s</text>'
-                % (fmt(box.x + 58), fmt(box.y + 48), accent_tag(theme, diagram.accent), esc(node.tag))
+                % (
+                    fmt(box.x + 58),
+                    fmt(box.y + 48),
+                    accent_tag(theme, diagram.accent),
+                    esc(fit_text(node.tag, NODE_TAG_MAX, 11.5)),
+                )
             )
         for index, item in enumerate(node.items):
             top = box.y + ITEM_Y0 + index * (ITEM_H + 10)
@@ -105,7 +130,12 @@ def render_flow(diagram: FlowDiagram, theme: Theme) -> str:
             body.append(
                 '<text x="%s" y="%s" text-anchor="middle" class="sans" font-size="12.5" '
                 'font-weight="500" fill="%s">%s</text>'
-                % (fmt(box.x + box.w / 2), fmt(top + 24), theme.text, esc(item))
+                % (
+                    fmt(box.x + box.w / 2),
+                    fmt(top + 24),
+                    theme.text,
+                    esc(fit_text(item, ITEM_TEXT_MAX, 12.5)),
+                )
             )
 
     # links ------------------------------------------------------------------
@@ -150,19 +180,19 @@ def render_flow(diagram: FlowDiagram, theme: Theme) -> str:
             body.append(element)
 
             distance = x1 - x0
-            if link.packets and straight and distance > 44:
+            if link.packets and straight and distance > MIN_PACKET_DISTANCE:
                 packet_id += 1
                 name = "rmPk%d" % packet_id
-                delay = 0.0 if side == "left" else 1.1
+                delay = 0.0 if side == "left" else packet_delay
                 color = c_from if side == "left" else c_to
                 body.append(
                     '<circle class="pkt" cx="%s" cy="%s" r="2.6" fill="%s" opacity="0" '
-                    'style="animation:rmPk%d 2.2s ease-in-out %ss infinite"/>'
-                    % (fmt(x0), fmt(chip.cy), color, packet_id, fmt(delay))
+                    'style="animation:rmPk%d %ss ease-in-out %ss infinite"/>'
+                    % (fmt(x0), fmt(chip.cy), color, packet_id, fmt(packet_dur), fmt(delay))
                 )
                 packet_rules.append(
                     "@keyframes rmPk%d{0%%{transform:translateX(0);opacity:0}"
-                    "10%%{opacity:1}90%%{opacity:1}100%%{transform:translateX(%spx);opacity:0}"
+                    "10%%{opacity:1}90%%{opacity:1}100%%{transform:translateX(%spx);opacity:0}}"
                     % (packet_id, fmt(distance))
                 )
 
@@ -186,23 +216,38 @@ def render_flow(diagram: FlowDiagram, theme: Theme) -> str:
                c_to if link.tone == "accent" else c_from)
         )
         title_y = chip.y + (21 if link.sub else 24)
+        chip_text_max = chip.w - CHIP_TEXT_PAD
         body.append(
             '<text x="%s" y="%s" text-anchor="middle" class="sans" font-size="13" '
             'font-weight="650" fill="%s">%s</text>'
-            % (fmt(chip.x + chip.w / 2), fmt(title_y), theme.text, esc(link.label))
+            % (
+                fmt(chip.x + chip.w / 2),
+                fmt(title_y),
+                theme.text,
+                esc(fit_text(link.label, chip_text_max, 13.0)),
+            )
         )
         if link.sub:
             body.append(
                 '<text x="%s" y="%s" text-anchor="middle" class="mono" font-size="11.5" '
                 'fill="%s">%s</text>'
-                % (fmt(chip.x + chip.w / 2), fmt(chip.y + 40), sub_color(theme, link.tone, diagram.accent),
-                   esc(link.sub))
+                % (
+                    fmt(chip.x + chip.w / 2),
+                    fmt(chip.y + 40),
+                    sub_color(theme, link.tone, diagram.accent),
+                    esc(fit_text(link.sub, chip_text_max, 11.5, mono=True)),
+                )
             )
 
     if diagram.footer:
         body.append(
             '<text x="%s" y="%s" text-anchor="middle" class="sans" font-size="11" fill="%s">%s</text>'
-            % (fmt(layout.width / 2), fmt(layout.height - 12), theme.muted, esc(diagram.footer))
+            % (
+                fmt(layout.width / 2),
+                fmt(layout.height - 12),
+                theme.muted,
+                esc(fit_text(diagram.footer, layout.width - 24, 11.0)),
+            )
         )
 
     style = [

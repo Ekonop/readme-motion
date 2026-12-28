@@ -78,6 +78,8 @@ link browser gateway "Public HTTPS" sub=":443 · WebSocket" style=bi tone=signal
 ```
 
 Rules:
+- Inline `# comments` after a directive are allowed; quote text containing `#`
+  (`title "Issue #42"`).
 - `col` is 0-based and must be contiguous (`0..n`). Nodes in the same column stack
   vertically, so a `col=1` lane between two `col=0`/`col=2` nodes works as a hub.
 - `link` connects **adjacent** columns only; `style` is `bi` (both arrows), `fwd`
@@ -97,11 +99,13 @@ title Cold start latency
 desc Comparison of cold start latency across runtimes.
 unit ms
 max 200                        # optional; defaults to 1.08 × the largest row
+lower_better true              # optional; marks lowest (true) or highest (false) bar as "best"
 row "Rust host" 11 display="11 ms" note="native, no runtime"
 row "Node / Electron" 168 display="168 ms" note="bundled runtime" tone=media
 ```
 
 Bars grow once on load with a staggered delay. Keep rows ≤ 6 and labels ≤ 24 chars.
+Long labels are trimmed with an ellipsis and the chart widens for them automatically.
 
 ## Quality bar
 
