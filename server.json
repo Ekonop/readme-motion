@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Ekonop/readme-motion",
+  "title": "readme-motion — Animated README Diagrams",
+  "description": "Animated theme-aware SVG diagrams for READMEs from a tiny spec, as MCP tools.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Ekonop/readme-motion",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/Ekonop/readme-motion/releases/download/v0.1.0/readme-motion.mcpb",
+      "fileSha256": "a38983a48a8c535e6a3d2fae6589dc5dace67e87666063ea76b57e913efc962c",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

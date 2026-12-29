@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+tests
+build
+dist
+*.egg-info
+*.mcpb
+server.json
+glama.json
+STATUS.md
+skill
