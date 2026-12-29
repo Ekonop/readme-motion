@@ -31,6 +31,23 @@ inside `<img>` as an image document: scripts are stripped, CSS animations are no
 4–8 KB static file draws flowing data, travelling packets, and growing bars, with no
 GIF, no video, no JavaScript, and no build step in your repo.
 
+## MCP server
+
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io)
+as `io.github.Ekonop/readme-motion`. MCPB-capable clients can install
+[`readme-motion.mcpb`](https://github.com/Ekonop/readme-motion/releases/latest)
+directly; otherwise run it over stdio:
+
+```bash
+pip install "readme-motion[mcp] @ git+https://github.com/Ekonop/readme-motion"
+readme-motion-mcp
+```
+
+Tools: `render_diagram` (spec -> dark/light SVGs + embed snippet), `check_svg`,
+`get_spec_reference`, `list_icons`.
+
+<!-- mcp-name: io.github.Ekonop/readme-motion -->
+
 ## Quick start
 
 ```bash

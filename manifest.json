@@ -1,0 +1,68 @@
+{
+  "manifest_version": "0.4",
+  "name": "readme-motion",
+  "display_name": "readme-motion \u2014 Animated README Diagrams",
+  "version": "0.1.0",
+  "description": "Animated, theme-aware SVG diagrams for READMEs from a tiny spec. CSS-only motion, zero JavaScript.",
+  "long_description": "readme-motion turns a dozen lines of .motion spec into dark/light animated SVGs (flow diagrams and bar charts) plus the GitHub-safe <picture> embed snippet. MCP tools: render_diagram, check_svg, get_spec_reference, list_icons. Local and deterministic; no API keys.",
+  "author": {
+    "name": "Vansh Pratap Singh",
+    "url": "https://github.com/Ekonop"
+  },
+  "homepage": "https://github.com/Ekonop/readme-motion",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ekonop/readme-motion"
+  },
+  "license": "MIT",
+  "keywords": [
+    "readme",
+    "svg",
+    "animation",
+    "diagram",
+    "documentation"
+  ],
+  "server": {
+    "type": "uv",
+    "entry_point": "server.py",
+    "mcp_config": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--directory",
+        "${__dirname}",
+        "--extra",
+        "mcp",
+        "server.py"
+      ]
+    }
+  },
+  "tools": [
+    {
+      "name": "render_diagram",
+      "description": "Render a .motion spec to animated dark/light SVGs plus the README embed snippet."
+    },
+    {
+      "name": "check_svg",
+      "description": "Validate SVGs for GitHub rendering, accessibility, and motion safety."
+    },
+    {
+      "name": "get_spec_reference",
+      "description": "The .motion spec reference and worked examples."
+    },
+    {
+      "name": "list_icons",
+      "description": "Built-in icon names usable in flow specs."
+    }
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "python": ">=3.11"
+    }
+  }
+}
