@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>readme-motion — Animated, Theme-Aware SVG Diagrams for READMEs</title>
+  <meta name="description" content="Zero-dependency stdlib Python CLI, MCP server, and agent skill that turn a dozen lines of .motion spec into crisp dark/light animated SVG diagrams using CSS keyframes only." />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img class="brand-logo" src="assets/logo.svg" width="28" height="28" alt="" aria-hidden="true" />
+        <span>readme-motion</span>
+        <span class="brand-ver">v0.1.0</span>
+      </a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="#gallery">Gallery</a>
+        <a href="#spec">Spec</a>
+        <a href="#mcp">MCP &amp; CLI</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark or light theme">Light mode</button>
+        <a class="nav-cta" href="https://github.com/Ekonop/readme-motion" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-top">
+          <p class="eyebrow">Zero-Dependency CLI &middot; MCP Server &middot; Agent Skill</p>
+          <h1>Diagrams that explain, not just sit there.</h1>
+          <p class="hero-lead">
+            Turn a dozen lines of <code>.motion</code> spec into animated, theme-aware SVG figures for your README. CSS keyframes only — no GIFs, no video, no JavaScript.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#mcp">Quick Start</a>
+            <a class="btn btn-secondary" href="https://github.com/Ekonop/readme-motion" target="_blank" rel="noreferrer">View Source</a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-value">0 deps</div>
+              <div class="stat-label">Pure Python stdlib CLI</div>
+            </div>
+            <div>
+              <div class="stat-value">4–9 KB</div>
+              <div class="stat-label">Per dark/light SVG</div>
+            </div>
+            <div>
+              <div class="stat-value">CSS only</div>
+              <div class="stat-label">Animates safely on GitHub</div>
+            </div>
+          </div>
+        </div>
+
+        <figure class="figure-frame" style="margin:0;">
+          <img id="hero-svg" src="assets/pipeline-dark.svg" alt="readme-motion pipeline converting a .motion spec into dark and light animated SVGs" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Live Gallery</p>
+            <h2>Every figure ships in dark &amp; light.</h2>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Diagram examples">
+            <button class="tab-btn is-active" data-diagram="pipeline" id="tab-pipeline" role="tab" aria-selected="true">pipeline</button>
+            <button class="tab-btn" data-diagram="arch" id="tab-arch" role="tab" aria-selected="false">arch</button>
+            <button class="tab-btn" data-diagram="size" id="tab-size" role="tab" aria-selected="false">size</button>
+          </div>
+        </div>
+
+        <div class="figure-frame">
+          <img id="gallery-svg" src="assets/pipeline-dark.svg" alt="Selected animated SVG diagram" />
+        </div>
+        <div class="gallery-caption">
+          <span id="gallery-desc">Parsed from <code>examples/pipeline.motion</code> — column layout, animated packets, dual themes.</span>
+          <span id="gallery-file"><code>docs/assets/pipeline-dark.svg</code></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="spec">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Tiny DSL</p>
+            <h2>A 26-line text file drives everything.</h2>
+          </div>
+          <p class="section-desc">
+            Readable in code review, trivial for coding agents to emit, and verified by the built-in safety &amp; accessibility checker.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div class="copy-wrap">
+            <pre class="code-block" id="spec-code">diagram flow
+name pipeline
+title readme-motion pipeline
+band one spec &middot; two themes &middot; zero scripts
+accent #38bdf8
+speed 1.0
+
+node spec "diagram.motion" col=0 icon=terminal tag="a dozen lines"
+  item "nodes, columns, icons"
+  item "links, tones, labels"
+
+node cli "readme-motion" col=1 icon=bolt tag="stdlib Python"
+  item "column layout engine"
+  item "CSS keyframes only"
+
+node out "README figure" col=2 icon=browser tag="4–8 KB per theme"
+  item "pipeline-dark.svg"
+  item "pipeline-light.svg"
+
+link spec cli "parse &rarr; layout" style=bi tone=media
+link cli out "render &rarr; check" style=fwd tone=signal</pre>
+            <button class="copy-btn" data-copy="spec-code">Copy</button>
+          </div>
+
+          <ul class="reasons-list">
+            <li>
+              <strong>Animates natively inside GitHub READMEs</strong>
+              <span>GitHub strips scripts inside <code>&lt;img&gt;</code> SVGs, but keeps CSS keyframes intact — flowing lines and travelling packets work everywhere.</span>
+            </li>
+            <li>
+              <strong>Theme-aware via &lt;picture&gt;</strong>
+              <span><code>readme-motion render --snippet</code> emits the exact <code>prefers-color-scheme</code> block so dark and light readers both get crisp contrast.</span>
+            </li>
+            <li>
+              <strong>Built-in SVG safety &amp; a11y checker</strong>
+              <span>Run <code>readme-motion check</code> to verify zero scripts, valid XML, proper <code>&lt;title&gt;</code>/<code>&lt;desc&gt;</code>, and clean dimensions.</span>
+            </li>
+            <li>
+              <strong>Listed in the official MCP Registry</strong>
+              <span>Available as <code>io.github.Ekonop/readme-motion</code> with <code>render_diagram</code>, <code>check_svg</code>, <code>get_spec_reference</code>, and <code>list_icons</code>.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="mcp">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Quick Start</p>
+            <h2>CLI or MCP server in seconds.</h2>
+          </div>
+          <p class="section-desc">
+            Install with <code>pipx</code> or run straight from source on Python 3.9+.
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <h3 class="panel-title">CLI &amp; Agent Skill</h3>
+            <div class="copy-wrap">
+              <pre class="code-block" id="install-cli">pipx install git+https://github.com/Ekonop/readme-motion
+readme-motion init --skill
+readme-motion render diagrams/arch.motion --snippet
+readme-motion check docs/assets/*.svg</pre>
+              <button class="copy-btn" data-copy="install-cli">Copy</button>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="panel-title">MCP Server (stdio)</h3>
+            <div class="copy-wrap">
+              <pre class="code-block" id="install-mcp">pip install "readme-motion[mcp] @ git+https://github.com/Ekonop/readme-motion"
+readme-motion-mcp</pre>
+              <button class="copy-btn" data-copy="install-mcp">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.svg" width="20" height="20" alt="" aria-hidden="true" />
+        <span><strong>readme-motion</strong> v0.1.0 &middot; MIT License</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Ekonop/readme-motion" target="_blank" rel="noreferrer">Repository</a>
+        <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noreferrer">MCP Registry</a>
+        <a href="https://ekonop.github.io/portkit/" target="_blank" rel="noreferrer">Used by PortKit</a>
+        <a href="https://github.com/Ekonop/readme-motion/blob/main/LICENSE" target="_blank" rel="noreferrer">License</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -6,9 +6,13 @@
 
 **Animated, theme-aware SVG diagrams for your README — from a dozen lines of spec.**
 
-Zero dependencies · stdlib Python · CSS-only motion · ~7 KB per theme
+[![Version](https://img.shields.io/badge/version-v0.1.0-38bdf8?style=flat-square)](https://github.com/Ekonop/readme-motion)
+[![Python](https://img.shields.io/badge/python-%3E%3D3.9-0f1720?style=flat-square)](pyproject.toml)
+[![Dependencies](https://img.shields.io/badge/dependencies-0-059669?style=flat-square)](pyproject.toml)
+[![MCP](https://img.shields.io/badge/MCP-registry%20listed-0284c7?style=flat-square)](https://registry.modelcontextprotocol.io)
+[![License](https://img.shields.io/badge/license-MIT-4f6071?style=flat-square)](LICENSE)
 
-[Quick start](#quick-start) · [Spec reference](#spec-reference) · [CLI](#cli) · [Agent skill](#agent-skill) · [Checks](#what-the-checker-enforces)
+[**Website**](https://ekonop.github.io/readme-motion/) · [Quick start](#quick-start) · [Spec reference](#spec-reference) · [CLI](#cli) · [Agent skill](#agent-skill) · [Checks](#what-the-checker-enforces)
 
 </div>
 
